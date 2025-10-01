@@ -19,7 +19,7 @@ public abstract class TransformationComponentMixin {
 
     @Shadow @Final private PlayerEntity obj;
 
-    @Inject(method = "serverTick", at = @At(value = "INVOKE", target = "Lmoriyashiine/bewitchment/api/event/AllowVampireHeal;allowHeal(Lnet/minecraft/entity/player/PlayerEntity;Z)Z"), remap = false)
+    @Inject(method = "serverTick", at = @At(value = "INVOKE", target = "Lmoriyashiine/bewitchment/api/event/AllowVampireHeal;allowHeal(Lnet/minecraft/entity/player/PlayerEntity;Z)Z"))
     private void bcp$loseBloodWhenShield(CallbackInfo ci){
         HungerManager hungerManager = this.obj.getHungerManager();
         boolean isPlayerUsingShield =

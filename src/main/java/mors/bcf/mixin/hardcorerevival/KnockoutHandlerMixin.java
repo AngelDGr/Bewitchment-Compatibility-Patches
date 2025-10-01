@@ -20,8 +20,7 @@ public class KnockoutHandlerMixin {
     @ModifyVariable(
             method = "onPlayerDamage(Lnet/blay09/mods/balm/api/event/LivingDamageEvent;)V",
             at = @At(value = "STORE"),
-            ordinal = 0,
-            remap = false
+            ordinal = 0, remap = false
     )
     private static boolean bcp$disableKnockoutForVampire(boolean original, @Local(argsOnly = true) LivingDamageEvent event, @Local ServerPlayerEntity player) {
         float damageAmount = event.getDamageAmount();

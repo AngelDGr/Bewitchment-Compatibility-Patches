@@ -1,0 +1,168 @@
+plugins {
+	id 'fabric-loom' version '1.7-SNAPSHOT'
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+//loom {
+//	accessWidenerPath = file("src/main/resources/bcp.accesswidener")
+//}
+
+repositories {
+	mavenCentral()
+	maven {
+		name "cardinal components, playerabilitylib, trinkets"
+		url "https://maven.ladysnake.org/releases"
+	}
+	maven {
+		name "impersonate"
+		url "https://oss.sonatype.org/content/repositories/snapshots"
+	}
+	maven {
+		name "reach entity attributes"
+		url "https://maven.jamieswhiteshirt.com/libs-release"
+	}
+	maven {
+		name "terraform api, trinkets, emi"
+		url "https://maven.terraformersmc.com"
+	}
+	maven {
+		name "patchouli"
+		url "https://maven.blamejared.com"
+	}
+	maven {
+		name "appleskin"
+		url "https://maven.ryanliptak.com"
+	}
+	maven {
+		name "appleskin"
+		url "https://maven.shedaniel.me"
+	}
+	maven {
+		name "modrinth"
+		url "https://api.modrinth.com/maven"
+	}
+	maven {
+		name "jitpack"
+		url "https://jitpack.io"
+	}
+	maven {
+		url = "https://www.cursemaven.com"
+		content {
+			includeGroup "curse.maven"
+		}
+	}
+	maven { url = 'https://maven.kosmx.dev/' }
+	maven { url "https://maven.nucleoid.xyz" }
+	maven { url "https://maven.siphalor.de" }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
+	modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+
+	//Bewitchment
+	modImplementation "maven.modrinth:bewitchment:${bewitchment_version}"
+
+	modApi "dev.onyxstudios.cardinal-components-api:cardinal-components-base:${cardinal_components_version}"
+	modApi "dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${cardinal_components_version}"
+	//^ don't include because trinkets already does
+
+	include modApi("maven.modrinth:impersonate:${impersonate_version}")
+	include modApi("maven.modrinth:midnightlib:${midnightlib_version}")
+	include modApi("io.github.ladysnake:PlayerAbilityLib:${playerabilitylib_version}")
+	include modApi("com.jamieswhiteshirt:reach-entity-attributes:${reach_entity_attributes_version}")
+	include modApi("com.github.emilyploszaj:step-height-entity-attribute:${step_height_entity_attribute_version}")
+	include modApi("com.terraformersmc.terraform-api:terraform-wood-api-v1:${terraform_api_version}")
+
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+	modImplementation "vazkii.patchouli:Patchouli:${patchouli_version}"
+	modImplementation("com.github.Virtuoel:Pehkui:${pehkui_version}") {
+		exclude group: "net.fabricmc.fabric-api"
+	}
+	modImplementation "dev.emi:trinkets:${trinkets_version}"
+
+	modImplementation "dev.emi:emi-fabric:${emi_version}"
+
+	modCompileOnly("com.github.apace100:apoli:${apoli_version}") {
+		exclude(group: "*")
+	}
+	modCompileOnly "squeek.appleskin:appleskin-fabric:${appleskin_version}:api"
+
+	modRuntimeOnly "maven.modrinth:modmenu:${mod_menu_version}"
+
+	//Hardcore Revival
+	include modApi("maven.modrinth:hardcore-revival:${hardcore_revival_version}")
+	include modApi("maven.modrinth:balm:${balm_version}")
+
+	//Witcher Class Mod
+	modImplementation "maven.modrinth:witcher-rpg-class:${witcher_rpg_version}"
+
+	implementation include("com.github.ZsoltMolnarrr:TinyConfig:${project.tiny_config_version}")
+
+	modImplementation("dev.kosmx.player-anim:player-animation-lib-fabric:${project.player_anim_version}")
+	modApi("me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}") {
+		exclude(group: "net.fabricmc.fabric-api")
+	}
+
+	modImplementation("dev.emi:trinkets:${project.trinkets_version}")
+	modImplementation("maven.modrinth:spell-power:${project.spell_power_version}-fabric")
+	modImplementation("maven.modrinth:spell-engine:${project.spell_engine_version}")
+	modImplementation("maven.modrinth:more-rpg-library:${project.more_rpg_classes_version}")
+	modImplementation "maven.modrinth:azurelib-armor:${project.azure_lib_version}"
+
+	//Spice of Fabric
+	modImplementation("maven.modrinth:spice-of-fabric:${project.spice_of_fabric_version}")
+
+	include(modApi("de.siphalor:capsaicin-1.20:${capsaicin_version}"))
+
+	include(modApi(platform("de.siphalor.tweed4:tweed4-bom-1.20:$tweed_version")))
+	def tweedDeps = [
+			'base', 'annotated',
+			'data', 'data-hjson',
+			'tailor-screen', 'tailor-coat',
+			'tailor-lang-json-descriptions'
+	]
+	tweedDeps.each {
+		include(modApi("de.siphalor.tweed4:tweed4-$it-1.20"))
+	}
+
+	//Action Hunger
+	modImplementation("maven.modrinth:actionhunger:${project.action_hunger_version}")
+
+
+}
+
+processResources {
+	inputs.property "version", project.version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": inputs.properties.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 17
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_17
+	targetCompatibility = JavaVersion.VERSION_17
+}
+
+jar {
+	inputs.property "archivesName", project.base.archivesName
+
+	from("LICENSE") {
+		rename { "${it}_${inputs.properties.archivesName}"}
+	}
+}

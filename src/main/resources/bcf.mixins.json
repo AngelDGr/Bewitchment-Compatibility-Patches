@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "package": "mors.bcf.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "mors.bcf.mixin.BCPMixinConfigPlugin",
+  "mixins": [
+    "BewitchmentAPIMixin",
+    "TestMixin",
+    "action_hunger.TransformationComponentMixin",
+    "hardcorerevival.HardcoreRevivalManagerMixin",
+    "hardcorerevival.KnockoutHandlerMixin",
+    "spell_engine.PlayerEntityMixin",
+    "spiceoffabric.PlayerEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+	}
+}

@@ -1,0 +1,6 @@
+{
+  "values": [
+    { "id": "tcots_witcher:moonblade", "required": false },
+    { "id": "#witcher_rpg:silver_swords", "required": false }
+  ]
+}

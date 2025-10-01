@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "bcf",
+	"version": "${version}",
+	"name": "Bewitchment Compatibility Patches",
+	"description": "Compatibility patches for diverse mods!",
+	"authors": [
+		"Tenebris Mors"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT",
+	"icon": "assets/bcf/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"mors.bcf.BCP_Main"
+		],
+		"fabric-datagen": [
+			"mors.bcf.BCP_DataGenerator"
+		]
+	},
+	"mixins": [
+		"bcf.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.7",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*",
+		"bewitchment": "*"
+	},
+	"suggests": {
+		"another-mod": "*"
+	}
+}
